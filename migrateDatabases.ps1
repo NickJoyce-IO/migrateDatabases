@@ -11,7 +11,7 @@ param(
 
     [string]$LogPath,
 
-    [string[]]$BlockedDestinationServer = @('epm-pd-sql01')
+    [string[]]$BlockedDestinationServer = @('prodDatabase') # add blocked databases here.
 )
 
 Set-StrictMode -Version Latest
