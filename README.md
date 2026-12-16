@@ -5,13 +5,27 @@ This may be useful if you need to migrate SQL databases between Non-Production e
 
 Steps for use:
 
-1. Rename the databasesSample.csv file to databases.csv
-2. Populate the file with the names of the databases you wish to copy (the databases must already exist on both servers)
-3. Run the script with the parameters -srcSQLServer, -destSQLServer, -databaseCSV
-
-ie. 
+1. Rename `databasesSample.csv` to `databases.csv`.
+2. Populate it with a `databases` column and the database names to copy.
+3. Run the script with source, destination, and CSV parameters.
+4. Use `-WhatIf` to preview the migration and `-LogPath` to append a transcript.
 
 ``` PowerShell
-> ./migrateDatabases.ps1 -srcSQLServer mySourceSQLServer -destSQLServer myDestSQLServer -databaseCSV pathToDatabaseCSV
+./migrateDatabases.ps1 `
+    -srcSQLServer mySourceSQLServer `
+    -destSQLServer myDestSQLServer `
+    -databaseCSV ./databases.csv `
+    -LogPath ./migration.log
+```
 
+The script requires the `SqlServer` PowerShell module and Windows access to the source and destination `g$\backup\temp` paths. It validates the CSV, prevents known blocked destinations, asks for confirmation, uses SQL-escaped identifiers, and cleans up backup files and directories it creates.
+
+Additional blocked destination servers can be supplied with `-BlockedDestinationServer`, for example:
+
+``` PowerShell
+./migrateDatabases.ps1 `
+    -srcSQLServer mySourceSQLServer `
+    -destSQLServer myDestSQLServer `
+    -databaseCSV ./databases.csv `
+    -BlockedDestinationServer @('prod-sql01', 'prod-sql02')
 ```
